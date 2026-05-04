@@ -1,25 +1,30 @@
 ﻿namespace ConsoleApp4
 {
-    public class Furdo 
+    class Furdo
     {
         public string Nev { get; set; }
         public string Cim { get; set; }
-        public int Ar { get; set; } 
+        public int Ar { get; private set; }
 
-        public float Vizhofok { get; set; }
-        public Furdo(string nev, string cim , int ar , float vizhofok)
+        public int Vizhofok { get; set; }
+
+        //Gyulai varfurdo;5700 Gyula , varfurdo u. 1.;6000;36
+
+        public Furdo(String sor)
         {
-            Nev = nev;
-            Cim = cim;
-            Ar = ar;
-            Vizhofok = vizhofok;
+            string[] adatok = sor.Split(';');
+            Nev = adatok[0];
+            Cim = adatok[1];
+            Ar = int.Parse(adatok[2]);
+            Vizhofok = int.Parse(adatok[3]);
         }
-    }
-    internal class Program
-    {
-        static void Main(string[] args)
+        public string IRSZ() 
         {
-            Console.WriteLine("Hello, World!");
+            return Cim.Split(' ')[0];
+        }
+        public string Telepules() 
+        {
+            return Cim.Split(' ')[0].Split(",")[0];
         }
     }
 }
